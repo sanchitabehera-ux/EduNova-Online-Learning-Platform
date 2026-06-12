@@ -18,7 +18,7 @@ function Navbar({ darkMode, setDarkMode }) {
         <div>
             {/* Navbar Section */}
             <header className="sticky top-0 z-50">
-                <nav className="flex items-center justify-between px-6 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800 gap-7">
+                <nav className="flex items-center justify-between px-8 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800 gap-7">
                     {/* Mobile Menu Button */}
                     <button
                         className="md:flex text-white focus:outline-none"
