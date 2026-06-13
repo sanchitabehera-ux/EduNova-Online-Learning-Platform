@@ -2,7 +2,7 @@ import {
   GraduationCap,
   BarChart3,
   CirclePlay,
-  Code2, 
+  Code2,
   BookOpen,
   Users,
   Star
@@ -36,7 +36,7 @@ function Hero() {
   ];
   return (
     <div>
-      <section className="flex items-center max-w-7xl mx-auto px-8 py-4 gap-10 justify-between">
+      <section className="flex items-center max-w-7xl mx-auto px-10 py-4 mb-20 gap-10 justify-between">
         {/* Hero Text */}
         <div className=" flex flex-col flex-1 justify-between items-start gap-6 mb-4">
           {/* Badge */}
@@ -71,16 +71,16 @@ function Hero() {
 
           {/* Statistic Icons */}
           <div className="flex flex-row gap-8 mt-5">
-            {stats.map((stat) =>{
+            {stats.map((stat) => {
               const Icon = stat.icon;
 
-              return(
+              return (
                 <div
                   key={stat.label}
                   className="flex items-center gap-3"
                 >
                   <div className={`${stat.bgColor} p-3 rounded-xl`}>
-                    <Icon size={20} className={stat.iconColor}/>
+                    <Icon size={20} className={stat.iconColor} />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold">{stat.value}</h3>
