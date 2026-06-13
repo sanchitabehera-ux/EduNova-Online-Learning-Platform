@@ -25,8 +25,8 @@ function Courses() {
             title: "React.js — The Complete Guide",
             rating: 4.8,
             students: "2.4k",
-            price: 499,
-            oldPrice: 1999,
+            price: 5.2,
+            oldPrice: 21.00,
             duration: "20h 30m"
         },
         {
@@ -37,8 +37,8 @@ function Courses() {
             title: "Node.js & Express — Backend Mastery",
             rating: 4.7,
             students: "1.8k",
-            price: 399,
-            oldPrice: 1899,
+            price: 4.2,
+            oldPrice: 19.99,
             duration: "18h 45m"
         },
         {
@@ -49,8 +49,8 @@ function Courses() {
             title: "AI for Beginners — Gen AI",
             rating: 4.9,
             students: "5.2k",
-            price: 599,
-            oldPrice: 2999,
+            price: 6.30,
+            oldPrice: 31.59,
             duration: "18h 30m"
         },
         {
@@ -61,8 +61,8 @@ function Courses() {
             title: "Data Science with Python",
             rating: 4.6,
             students: "1.6k",
-            price: 699,
-            oldPrice: 3995,
+            price: 7.3,
+            oldPrice: 42.00,
             duration: "22h 10m"
         },
         {
@@ -73,8 +73,8 @@ function Courses() {
             title: "UI/UX Design Fundamentals",
             rating: 4.7,
             students: "1.2k",
-            price: 399,
-            oldPrice: 1299,
+            price: 5.3,
+            oldPrice: 13.99,
             duration: "12h 15m"
         },
         {
@@ -85,8 +85,8 @@ function Courses() {
             title: "Python for Beginners — From Zero To Hero",
             rating: 4.9,
             students: "3.2k",
-            price: 399,
-            oldPrice: 1499,
+            price: 4.2,
+            oldPrice: 15.79,
             duration: "15h 20m"
         }
     ];
@@ -165,9 +165,9 @@ function Courses() {
                                             <span>{course.duration}</span>
                                         </div>
                                         <div className="flex items-center gap-3 mt-4">
-                                            <span className="text-2xl font-semibold">₹{course.price}</span>
+                                            <span className="text-2xl font-semibold">${course.price}</span>
                                             <span className="line-through text-sm text-slate-400">
-                                                ₹{course.oldPrice}
+                                                ${course.oldPrice}
                                             </span>
                                         </div>
                                     </div>
