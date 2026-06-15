@@ -68,7 +68,7 @@ function Categories() {
 
     return (
         <div>
-            <section id="explore" className="py-20 px-6">
+            <section id="explore" className="py-20 px-8">
                 <div className="max-w-7xl mx-auto">
                     {/* Categories Heading & Description */}
                     <div className="mb-12 text-center">

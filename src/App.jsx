@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Courses from "./components/Courses";
 import CourseCategories from "./components/CourseCategories";
+import Statistics from "./components/Statistics";
 import Testimonials from "./components/Testimonials";
 import Pricing from "./components/Pricing";
 import FAQ from "./components/FAQ";
@@ -35,6 +36,9 @@ function HomePage({darkMode, setDarkMode}) {
 
         {/* Course Categories */}
         <CourseCategories />
+
+        {/* Statistics Section */}
+        <Statistics />
 
         {/* Testimonials Section */}
         <Testimonials />
