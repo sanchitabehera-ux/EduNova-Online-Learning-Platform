@@ -4,8 +4,10 @@ import Courses from "./components/Courses";
 import Testimonials from "./components/Testimonials";
 import Pricing from "./components/Pricing";
 import FAQ from "./components/FAQ";
-import Dashboard from "./pages/Dashboard";
 import Footer from "./components/Footer";
+import Login from "./pages/Login"
+import Dashboard from "./pages/Dashboard";
+
 
 import {useState, useEffect} from "react";
 import {Routes, Route} from "react-router-dom";
@@ -68,6 +70,7 @@ function App() {
           setDarkMode={setDarkMode}
         />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </>
   );

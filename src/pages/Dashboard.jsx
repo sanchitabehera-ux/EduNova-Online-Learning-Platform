@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+
 export default function Dashboard() {
     const stats = [
         {
@@ -25,12 +27,31 @@ export default function Dashboard() {
             value: 5
         }
     ];
+    const userName = localStorage.getItem("userName");
+    const formattedName =
+        userName?.charAt(0).toUpperCase() +
+        userName?.slice(1);
+    
+    const navigate = useNavigate();
+    const handleLogout = () => {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userName");
+        navigate("/login");
+    };
 
     return (
         <div className="relative min-h-screen overflow-hidden bg-linear-to-br from-purple-950 via-slate-950 to-violet-950 text-white p-8">
             {/* Welcome Section */}
             <div className="max-w-4xl mx-auto bg-slate-900/50 backdrop-blur-md rounded-lg shadow-lg p-6 mb-15">
-                <h1 className="text-4xl font-bold mb-2">Welcome Back 👋</h1>
+                <div className="flex items-center justify-between">
+                    <h1 className="text-4xl font-bold mb-2">Welcome Back {formattedName} 👋</h1>
+                <button
+                onClick={handleLogout}
+                className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition-all cursor-pointer"
+                >
+                  Logout
+                </button>
+                </div>
                 <p className="text-slate-400">Here's an overview of your productivity today.</p>
             </div>
 

@@ -59,7 +59,7 @@ function Hero() {
 
           {/* Buttons */}
           <div className="flex gap-5">
-            <Link to="/dashboard">
+            <Link to="/login">
               <button className="bg-violet-600 text-white py-3 px-5 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer">
                 Get Started Free ⇨
               </button>

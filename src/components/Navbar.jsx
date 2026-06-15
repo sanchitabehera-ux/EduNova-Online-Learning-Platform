@@ -5,7 +5,8 @@ import {
     Search,
     Moon,
     Sun
-} from "lucide-react"
+} from "lucide-react";
+import { Link } from 'react-router-dom';
 import { useState } from "react";
 
 function Navbar({ darkMode, setDarkMode }) {
@@ -17,8 +18,8 @@ function Navbar({ darkMode, setDarkMode }) {
     return (
         <div>
             {/* Navbar Section */}
-            <header className="sticky top-0 z-50">
-                <nav className="flex items-center justify-between px-8 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800 gap-7">
+            <header>
+                <nav className="flex items-center justify-between sticky top-0 z-50 px-8 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800 gap-7">
                     {/* Mobile Menu Button */}
                     <button
                         className="md:flex text-white focus:outline-none"
@@ -59,14 +60,17 @@ function Navbar({ darkMode, setDarkMode }) {
                     </div>
 
                     {/* Sign in Button */}
-                    <button className="border border-slate-700 text-white py-2 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 cursor-pointer">
-                        <CircleUserRound className="w-5 h-5 text-violet-500 inline-block mr-2" />
-                        Sign in
-                    </button>
+                    <Link to="/login">
+                        <button className="border border-slate-700 text-white py-2 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 cursor-pointer">
+                            <CircleUserRound className="w-5 h-5 text-violet-500 inline-block mr-2" />
+                            Sign in
+                        </button>
+                    </Link>
+                    <Link to= "/login">
                     <button className="bg-violet-600 text-white py-2 px-6 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer">
                         Join Now
                     </button>
-
+                    </Link>
 
                     {/* Mobile Menu Button */}
                     <button
