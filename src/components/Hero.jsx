@@ -64,7 +64,9 @@ function Hero() {
                 Get Started Free ⇨
               </button>
             </Link>
-            <button className="border border-slate-700 text-white py-3 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition duration-300 cursor-pointer">
+            <button
+            onClick={() => document.getElementById("explore") ?.scrollIntoView({behavior:"smooth"})}
+            className="border border-slate-700 text-white py-3 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition duration-300 cursor-pointer">
               Explore Courses
             </button>
           </div>

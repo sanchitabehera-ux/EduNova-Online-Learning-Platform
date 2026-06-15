@@ -45,7 +45,7 @@ function Navbar({ darkMode, setDarkMode }) {
                     <div className="hidden md:flex items-center gap-10 max-w-7xl mx-auto">
                         {/* Nav Links */}
                         <ul className="flex gap-10">
-                            <li><a href="#Explore" className="hover:text-purple-400 transition duration-300">Explore</a>
+                            <li><a href="#explore" className="hover:text-purple-400 transition duration-300">Explore</a>
                             </li>
                             <li><a href="#getcertified" className="hover:text-purple-400 transition duration-300">Get Certified</a>
                             </li>

@@ -102,7 +102,8 @@ function Courses() {
                         </h2>
                         {/* Courses Description */}
                         <p className="max-w-2xl text-start text-slate-400 leading-relaxed mb-5">
-                            Explore our most popular courses and start your learning journey today.</p>
+                            Explore our most popular courses and start your learning journey today.
+                        </p>
                     </div>
                     <Link to="/courses" className="hidden md:flex items-center gap-2 text-violet-400 hover:text-violet-300 group transition duration-300 cursor-pointer">
                         View all Courses
