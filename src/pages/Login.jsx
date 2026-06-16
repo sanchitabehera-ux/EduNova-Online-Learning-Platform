@@ -1,4 +1,5 @@
 import loginBg2 from "../assets/loginBg2.jpg";
+import logo from "../assets/logo.png"
 
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -26,7 +27,7 @@ export default function Login() {
         // Remember Me logic
         if (rememberMe) {
             localStorage.setItem("userEmail", email);
-        }else {
+        } else {
             localStorage.removeItem("userEmail");
         }
         const userName = email.split("@")[0];
@@ -43,14 +44,14 @@ export default function Login() {
             <div className="min-h-screen bg-slate-900/40 flex items-center justify-center">
 
                 {/* Login Card */}
-                <div className="w-full max-w-sm p-8 rounded-3xl bg-white/2 backdrop-blur-xl shadow-2xl border border-white/10">
+                <div className="w-full max-w-sm px-8 py-5 rounded-3xl bg-white/2 backdrop-blur-xl shadow-2xl border border-white/10">
                     {/* Login Form */}
                     <div className="text-center text-white">
-                        <div className="flex items-center justify-center gap-1 text-lg font-medium opacity-80 mb-6">
-                            <span className="text-purple-500 text-3xl leading-none">✦</span>
+                        <div className="flex items-center justify-center gap-2 text-lg font-medium opacity-80 mb-5">
+                            <img src={logo} alt="EduNova Logo" className="h-8 w-8" />
                             <span>EduNova</span>
                         </div>
-                        
+
 
                         <div className="mt-6 mb-4">
                             <h1 className="text-3xl font-bold ">Welcome Back!</h1>
@@ -112,9 +113,9 @@ export default function Login() {
                                 </button>
                             </div>
                         </div>
-                        <button 
-                        onClick={handleLogin}
-                        className="w-full bg-violet-600 text-white py-3 px-5 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer"
+                        <button
+                            onClick={handleLogin}
+                            className="w-full bg-violet-600 text-white py-3 px-5 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer"
                         >
                             Sign In
                         </button>

@@ -7,19 +7,43 @@ import {
     Sun
 } from "lucide-react";
 import { Link } from 'react-router-dom';
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+import logo from "../assets/logo.png"
 
 function Navbar({ darkMode, setDarkMode }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const toggleTheme = () => {
         setDarkMode(!darkMode);
     }
+    const [showNavbar, setShowNavbar] = useState(true);
+    const [lastScrollY, setLastScrollY] = useState(0);
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > lastScrollY) {
+                // Scrolling down
+                setShowNavbar(false);
+            } else {
+                // Scrolling up
+                setShowNavbar(true);
+            }
+
+            setLastScrollY(window.scrollY);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, [lastScrollY]);
 
     return (
         <div>
             {/* Navbar Section */}
-            <header>
-                <nav className="flex items-center justify-between sticky top-0 z-50 px-8 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800 gap-7">
+            <header className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${showNavbar ? "translate-y-0" : "-translate-y-full"
+                }`}>
+                <nav className="flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800 gap-2 md:gap-5">
                     {/* Mobile Menu Button */}
                     <button
                         className="md:flex text-white focus:outline-none"
@@ -28,12 +52,13 @@ function Navbar({ darkMode, setDarkMode }) {
                     </button>
 
                     {/* Logo */}
-                    <div className="font-bold text-2xl">
-                        <span className="text-purple-500 text-3xl">✦ </span>EduNova
+                    <div className="flex items-center gap-2 font-bold text-2xl">
+                        <img src={logo} alt="EduNova Logo" className="h-8 w-8" />
+                        <span>EduNova</span>
                     </div>
 
                     {/* Search Bar */}
-                    <div className="relative w-full max-w-sm px-14 py-2 rounded-full bg-slate-800/50 border border-slate-700 hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 focus-within:ring-2 focus-within:ring-violet-500 cursor-pointer">
+                    <div className=" hidden md:flex relative w-full max-w-sm px-14 py-2 rounded-full bg-slate-800/50 border border-slate-700 hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 focus-within:ring-2 focus-within:ring-violet-500 cursor-pointer">
                         <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 transform -translate-y-1/2" />
                         <input
                             type="text"
@@ -45,9 +70,9 @@ function Navbar({ darkMode, setDarkMode }) {
                     <div className="hidden md:flex items-center gap-10 max-w-7xl mx-auto">
                         {/* Nav Links */}
                         <ul className="flex gap-10">
-                            <li><a href="#explore" className="hover:text-purple-400 transition duration-300">Explore</a>
+                            <li><a href="#explore" className="hover:text-purple-400 focus:underline transition duration-300">Explore</a>
                             </li>
-                            <li><a href="#getcertified" className="hover:text-purple-400 transition duration-300">Get Certified</a>
+                            <li><a href="#getcertified" className="hover:text-purple-400 focus:underline transition duration-300">Get Certified</a>
                             </li>
                         </ul>
                         {/* Theme Toggle Button */}
@@ -61,28 +86,16 @@ function Navbar({ darkMode, setDarkMode }) {
 
                     {/* Sign in Button */}
                     <Link to="/login">
-                        <button className="border border-slate-700 text-white py-2 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 cursor-pointer">
+                        <button className="border border-slate-700 text-white px-3 md:px-5 py-2 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 cursor-pointer">
                             <CircleUserRound className="w-5 h-5 text-violet-500 inline-block mr-2" />
                             Sign in
                         </button>
                     </Link>
-                    <Link to= "/login">
-                    <button className="bg-violet-600 text-white py-2 px-6 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer">
-                        Join Now
-                    </button>
+                    <Link to="/login">
+                        <button className="bg-violet-600 text-white py-2 px-3 md:px-6 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer">
+                            Join Now
+                        </button>
                     </Link>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="md:hidden text-white focus:outline-none"
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                        {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                    </button>
-
-                    {/* Mobile Logo */}
-                    <div className="md:hidden font-bold text-2xl">
-                        <span className="text-purple-500 text-3xl">✦ </span>EduNova
-                    </div>
                 </nav>
 
                 {

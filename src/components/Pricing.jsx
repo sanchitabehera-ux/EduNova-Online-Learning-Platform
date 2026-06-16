@@ -19,7 +19,7 @@ function Pricing() {
         {
             name: "⭐ Pro",
             price: "$19.99/mo",
-            oldPrice:"$29.99/mo",
+            oldPrice: "$29.99/mo",
             description: "Ideal for dedicated learners looking to accelerate their growth.",
             popular: true,
             button: "Upgrade to Pro",
@@ -51,7 +51,7 @@ function Pricing() {
     ];
     return (
         <div>
-            <section className="py-32 px-6">
+            <section className="py-20 px-6">
                 <div className="max-w-6xl mx-auto">
                     {/* Pricing Heading & Description */}
                     <div>
@@ -72,7 +72,7 @@ function Pricing() {
                             flex flex-col rounded-2xl p-8 mb-6 relative hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300
                             ${plan.popular
                                         ? "bg-violet-500/10 border-2 border-violet-500 py-10 px-8"
-                                        : "bg-slate-900/30 backdrop-blur-md border border-slate-800"
+                                        : "bg-slate-900/50 backdrop-blur-md border border-slate-800"
                                     }`}>
                                 {/* Badge */}
                                 {plan.popular && (
@@ -118,10 +118,10 @@ function Pricing() {
                             </div>
                         ))}
                     </div>
-                    <div className="flex flex-wrap items-center justify-center gap-6 mt-10 text-slate-400 text-sm">
-                            <span>✓ Secure Payment</span>
-                            <span>✓ Cancel anytime</span>
-                            <span>✓ Trusted by 10,000+ learners</span>
+                    <div className="flex flex-wrap items-center justify-center gap-6 mt-3 text-slate-400 text-sm">
+                        <span>✓ Secure Payment</span>
+                        <span>✓ Cancel anytime</span>
+                        <span>✓ Trusted by 10,000+ learners</span>
                     </div>
                 </div>
             </section>

@@ -93,15 +93,15 @@ function Courses() {
     const swiperRef = useRef(null);
     return (
         <div>
-            <section className="py-32 px-10 max-w-7xl mx-auto">
-                <div className="flex items-center justify-between mb-10">
+            <section className="py-20 px-10 max-w-7xl mx-auto">
+                <div className="flex items-center justify-between mb-8">
                     <div>
                         {/* Courses Heading */}
                         <h2 className="text-4xl font-semibold text-start mb-5">
                             Popular Courses
                         </h2>
                         {/* Courses Description */}
-                        <p className="max-w-2xl text-start text-slate-400 leading-relaxed mb-5">
+                        <p className="max-w-2xl text-start text-slate-400 leading-relaxed">
                             Explore our most popular courses and start your learning journey today.
                         </p>
                     </div>

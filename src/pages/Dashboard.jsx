@@ -146,22 +146,21 @@ export default function Dashboard() {
             <div className="mt-10  max-w-5xl mx-auto">
                 <h2 className="text-2xl font-semibold mb-4">Continue Learning</h2>
                 <div className="bg-slate-900/30 backdrop-blur-md rounded-2xl border border-slate-800 p-6">
-                {courseProgress.map((course, index) => (
-                    <div 
-                    key={index} 
-                    className={`flex justify-between py-3 ${
-                        index !== courseProgress.length-1
-                        ? "border-b border-slate-800"
-                        : ""
-                    }`}>
-                        <span className="text-slate-300 hover:text-violet-400 cursor-pointer">
-                            {course.title}
-                        </span>
-                        <span className={getProgressColor(course.progress)}>
-                            {course.progress}% Complete
-                        </span>
-                    </div>
-                ))}
+                    {courseProgress.map((course, index) => (
+                        <div
+                            key={index}
+                            className={`flex justify-between py-3 ${index !== courseProgress.length - 1
+                                    ? "border-b border-slate-800"
+                                    : ""
+                                }`}>
+                            <span className="text-slate-300 hover:text-violet-400 cursor-pointer">
+                                {course.title}
+                            </span>
+                            <span className={getProgressColor(course.progress)}>
+                                {course.progress}% Complete
+                            </span>
+                        </div>
+                    ))}
                 </div>
             </div>
 

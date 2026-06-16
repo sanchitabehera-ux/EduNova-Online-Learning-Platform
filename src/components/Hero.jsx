@@ -8,7 +8,7 @@ import {
   Star
 } from "lucide-react"
 import { Link } from 'react-router-dom'
-import theGirl from "../assets/theGirl.png"
+import theGirl2 from "../assets/theGirl2.png"
 
 function Hero() {
   const stats = [
@@ -36,7 +36,7 @@ function Hero() {
   ];
   return (
     <div>
-      <section className="flex items-center max-w-7xl mx-auto px-10 py-4 mb-20 gap-10 justify-between">
+      <section className="flex items-center max-w-7xl mx-auto px-4 md:px-8 py-4 mb-20 gap-10 justify-between">
         {/* Hero Text */}
         <div className=" flex flex-col flex-1 justify-between items-start gap-6 mb-4">
           {/* Badge */}
@@ -65,14 +65,14 @@ function Hero() {
               </button>
             </Link>
             <button
-            onClick={() => document.getElementById("explore") ?.scrollIntoView({behavior:"smooth"})}
-            className="border border-slate-700 text-white py-3 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition duration-300 cursor-pointer">
+              onClick={() => document.getElementById("explore")?.scrollIntoView({ behavior: "smooth" })}
+              className="border border-slate-700 text-white py-3 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition duration-300 cursor-pointer">
               Explore Courses
             </button>
           </div>
 
           {/* Statistic Icons */}
-          <div className="flex flex-row gap-8 mt-5">
+          <div className="flex flex-row gap-5 md:gap-8 mt-5">
             {stats.map((stat) => {
               const Icon = stat.icon;
 
@@ -95,7 +95,7 @@ function Hero() {
 
         </div>
         {/* Hero Image */}
-        <div className="flex flex-1 justify-center items-center relative">
+        <div className="hidden md:flex flex-1 justify-center items-center relative">
           <div className="absolute w-112.5 h-112.5 bg-violet-600/30 rounded-full blur-3xl"></div>
           {/* Graduation Cap */}
           <div className="absolute top-24 left-25 w-16 h-16 rounded-2xl border border-violet-500/30 bg-slate-900/60 backdrop-blur-md flex items-center justify-center text-violet-400 drop-shadow-[0_0_20px_rgba(168,85,247,0.8)]">
@@ -116,7 +116,7 @@ function Hero() {
           <div className="absolute bottom-12 left-10 w-16 h-16 rounded-2xl border border-violet-500/30 bg-slate-900/60 backdrop-blur-md flex items-center justify-center text-violet-400 drop-shadow-[0_0_20px_rgba(168,85,247,0.8)]">
             <Code2 size={30} />
           </div>
-          <img src={theGirl} alt="Student Learning" className="relative z-10 w-full max-w-lg" />
+          <img src={theGirl2} alt="Student Learning" className="relative z-10 w-full max-w-lg" />
         </div>
       </section>
     </div>

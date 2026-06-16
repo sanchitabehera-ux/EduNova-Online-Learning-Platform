@@ -1,7 +1,7 @@
 import {
     Brain,
     GraduationCap,
-    Award, 
+    Award,
     BookOpenText,
     ChartNoAxesColumnIncreasing,
     Hourglass
@@ -60,7 +60,7 @@ function Statistics() {
                             </div>
                         </div>
 
-                        <div className="relative z-10 p-8 md:p-10 lg:p-12">
+                        <div className="relative z-10 p-8 md:p-10 lg:p-10">
                             <div className="max-w-3xl">
                                 <h2 className="text-4xl md:text-5xl font-bold">
                                     Learning That Delivers Results

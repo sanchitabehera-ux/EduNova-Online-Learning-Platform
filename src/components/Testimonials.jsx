@@ -27,7 +27,7 @@ function Testimonials() {
     ];
     return (
         <div>
-            <section className="py-32 px-6">
+            <section className="py-20 px-6">
                 <div className="max-w-6xl mx-auto">
                     {/* Testimonials Heading & Description */}
                     <div>
@@ -51,9 +51,9 @@ function Testimonials() {
                                 <p className="text-slate-400 italic mb-3">
                                     "{testimonial.content}"
                                 </p>
-                                <img src={testimonial.image} 
-                                alt={`${testimonial.name}'s profile picture`}
-                                className="w-16 h-16 rounded-full object-cover border-2 border-violet-500 loading='lazy'"
+                                <img src={testimonial.image}
+                                    alt={`${testimonial.name}'s profile picture`}
+                                    className="w-16 h-16 rounded-full object-cover border-2 border-violet-500 loading='lazy'"
                                 />
                                 <div>
                                     <h4 className="text-lg font-semibold">

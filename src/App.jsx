@@ -11,10 +11,10 @@ import Login from "./pages/Login"
 import Dashboard from "./pages/Dashboard";
 
 
-import {useState, useEffect} from "react";
-import {Routes, Route} from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
 
-function HomePage({darkMode, setDarkMode}) {
+function HomePage({ darkMode, setDarkMode }) {
 
   return (
     <div className={
@@ -23,11 +23,11 @@ function HomePage({darkMode, setDarkMode}) {
         : "bg-linear-to-br from-violet-400 via-slate-200 to-purple-400 text-slate-900 min-h-screen transition-colors duration-500"
     }>
       {/* Navbar Section */}
-      <Navbar 
+      <Navbar
         darkMode={darkMode}
         setDarkMode={setDarkMode}
       />
-      <main>
+      <main className="pt-20">
         {/* Hero Section */}
         <Hero />
 
@@ -42,13 +42,13 @@ function HomePage({darkMode, setDarkMode}) {
 
         {/* Testimonials Section */}
         <Testimonials />
-        
+
         {/* Pricing Section */}
         <Pricing />
 
         {/* FAQ Section */}
         <FAQ />
-        
+
       </main>
 
       {/* Footer Section */}
@@ -72,11 +72,11 @@ function App() {
     <>
       <Routes>
         <Route
-        path="/" 
-        element={<HomePage 
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />} />
+          path="/"
+          element={<HomePage
+            darkMode={darkMode}
+            setDarkMode={setDarkMode}
+          />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/login" element={<Login />} />
       </Routes>

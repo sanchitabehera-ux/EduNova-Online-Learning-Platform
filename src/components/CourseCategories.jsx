@@ -1,6 +1,6 @@
 import {
     BriefcaseBusiness,
-    BrainCircuit, 
+    BrainCircuit,
     Code2,
     TrendingUp,
     Shield,
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 function Categories() {
-    const categories= [
+    const categories = [
         {
             title: "Artificial Intelligence",
             icon: BrainCircuit
@@ -84,12 +84,12 @@ function Categories() {
                         {
                             categories.map((category, index) => {
                                 const Icon = category.icon;
-                                return(
-                                    <button 
-                                    key = {index}
-                                    className="group flex items-center gap-3 px-5 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-gray-800/50 backdrop-blur-md hover:border-violet-500 hover:scale-105 transition-all duration-300 cursor-pointer"
+                                return (
+                                    <button
+                                        key={index}
+                                        className="group flex items-center gap-3 px-5 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-gray-800/50 backdrop-blur-md hover:border-violet-500 hover:scale-105 transition-all duration-300 cursor-pointer"
                                     >
-                                        <Icon size= {20} className = "text-violet-400" />
+                                        <Icon size={20} className="text-violet-400" />
                                         <span>{category.title}</span>
                                     </button>
                                 );
