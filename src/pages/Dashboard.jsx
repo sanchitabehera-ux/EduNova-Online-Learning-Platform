@@ -3,35 +3,60 @@ import { useNavigate } from "react-router-dom";
 export default function Dashboard() {
     const stats = [
         {
-            title: "Tasks Created",
-            value: 24
-        },
-        {
-            title: "Tasks Completed",
+            title: "Courses Enrolled",
             value: 12
         },
         {
-            title: "Pending Tasks",
-            value: 12
+            title: "Courses Completed",
+            value: 8
         },
         {
-            title: "Notes Taken",
-            value: 32
+            title: "Certificates Earned",
+            value: 4
         },
         {
-            title: "Flashcards Created",
+            title: "Lessons Watched",
+            value: 35
+        },
+        {
+            title: "Practice Quizzes",
             value: 18
         },
         {
-            title: "Quizzes Taken",
-            value: 5
+            title: "Learning Time",
+            value: "120 hrs"
         }
     ];
+    const courseProgress = [
+        {
+            title: "React.js — The Complete Guide",
+            progress: 75
+        },
+        {
+            title: "AI for Beginners — Gen AI",
+            progress: 50
+        },
+        {
+            title: "UI/UX Design Fundamentals",
+            progress: 35
+        },
+        {
+            title: "JavaScript Advanced Concepts",
+            progress: 20
+        },
+    ];
+    const getProgressColor = (progress) => {
+        if (progress === 100) return "text-purple-400";
+        if (progress >= 75) return "text-green-400";
+        if (progress >= 50) return "text-yellow-400";
+        if (progress >= 25) return "text-orange-400";
+        return "text-red-400";
+    };
     const userName = localStorage.getItem("userName");
     const formattedName =
         userName?.charAt(0).toUpperCase() +
         userName?.slice(1);
-    
+
     const navigate = useNavigate();
     const handleLogout = () => {
         localStorage.removeItem("isLoggedIn");
@@ -45,20 +70,20 @@ export default function Dashboard() {
             <div className="max-w-4xl mx-auto bg-slate-900/50 backdrop-blur-md rounded-lg shadow-lg p-6 mb-15">
                 <div className="flex items-center justify-between">
                     <h1 className="text-4xl font-bold mb-2">Welcome Back {formattedName} 👋</h1>
-                <button
-                onClick={handleLogout}
-                className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition-all cursor-pointer"
-                >
-                  Logout
-                </button>
+                    <button
+                        onClick={handleLogout}
+                        className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition-all cursor-pointer"
+                    >
+                        Logout
+                    </button>
                 </div>
-                <p className="text-slate-400">Here's an overview of your productivity today.</p>
+                <p className="text-slate-400">Stay on track with your enrolled courses and learning goals.</p>
             </div>
 
             {/* Productivity Score */}
             <div className="bg-slate-900/30 backdrop-blur-md p-6 rounded-2xl border border-slate-800 flex flex-col items-center justify-center max-w-sm mx-auto">
                 <h3 className="text-slate-400 mb-4">
-                    Productivity Score
+                    Learning Progress
                 </h3>
 
                 <div className="relative w-32 h-32">
@@ -98,7 +123,7 @@ export default function Dashboard() {
                 </div>
 
                 <p className="text-slate-400 mt-4">
-                    Weekly Productivity
+                    5 of 7 Courses Completed
                 </p>
             </div>
 
@@ -112,35 +137,31 @@ export default function Dashboard() {
                 ))}
                 <div className="mt-5">
                     <button className="bg-violet-500/10 border-2 border-violet-500 px-6 py-3 rounded-xl hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300 cursor-pointer">
-                        + Create New Task
+                        Browse Courses
                     </button>
                 </div>
             </div>
 
             {/* Recent Tasks */}
             <div className="mt-10  max-w-5xl mx-auto">
-                <h2 className="text-2xl font-semibold mb-4">Recent Tasks</h2>
+                <h2 className="text-2xl font-semibold mb-4">Continue Learning</h2>
                 <div className="bg-slate-900/30 backdrop-blur-md rounded-2xl border border-slate-800 p-6">
-                    <div className="flex justify-between py-3 border-b border-slate-800">
+                {courseProgress.map((course, index) => (
+                    <div 
+                    key={index} 
+                    className={`flex justify-between py-3 ${
+                        index !== courseProgress.length-1
+                        ? "border-b border-slate-800"
+                        : ""
+                    }`}>
                         <span className="text-slate-300 hover:text-violet-400 cursor-pointer">
-                            Finish UI Design
+                            {course.title}
                         </span>
-                        <span className="text-green-400">Completed</span>
-                    </div>
-
-                    <div className="flex justify-between py-3 border-b border-slate-800">
-                        <span className="text-slate-300 hover:text-violet-400 cursor-pointer">
-                            Prepare Project Demo
+                        <span className={getProgressColor(course.progress)}>
+                            {course.progress}% Complete
                         </span>
-                        <span className="text-yellow-400">Pending</span>
                     </div>
-
-                    <div className="flex justify-between py-3">
-                        <span className="text-slate-300 hover:text-violet-400 cursor-pointer">
-                            Submit Internship Assignment
-                        </span>
-                        <span className="text-blue-400">In Progress</span>
-                    </div>
+                ))}
                 </div>
             </div>
 
